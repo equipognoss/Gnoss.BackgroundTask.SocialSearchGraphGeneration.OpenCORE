@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Threading;
@@ -87,9 +87,9 @@ namespace GnossServicioModuloBaseUsuarios
         /// <summary>
         /// Constructor de la clase
         /// </summary>
-        /// <param name="pFicheroConfiguracionBD">Fichero de configuraci�n de la base de datos</param>
-        /// <param name="pCancellationToken">Token de cancelaci�n para parar el servicio</param>
-        /// <param name="pReplicacion">TRUE si hay que replicar en el servicio de replicaci�n, False caso contrario</param>
+        /// <param name="pFicheroConfiguracionBD">Fichero de configuración de la base de datos</param>
+        /// <param name="pCancellationToken">Token de cancelación para parar el servicio</param>
+        /// <param name="pReplicacion">TRUE si hay que replicar en el servicio de replicación, False caso contrario</param>
         public SocialSearchController(IServiceScopeFactory serviceScope, ConfigService configService, bool pReplicacion, string pUrlServicioEtiquetas, ILogger<SocialSearchController> logger, ILoggerFactory loggerFactory)
             : base(serviceScope, configService,logger,loggerFactory)
         {
@@ -324,7 +324,7 @@ namespace GnossServicioModuloBaseUsuarios
         }
 
         /// <summary>
-        /// Realiza el mantenimiento del m�dulo BASE
+        /// Realiza el mantenimiento del módulo BASE
         /// </summary>
         public override void RealizarMantenimiento(EntityContext pEntityContext, EntityContextBASE pEntityContextBASE, UtilidadesVirtuoso pUtilidadesVirtuoso, LoggingService pLoggingService, RedisCacheWrapper pRedisCacheWrapper, GnossCache pGnossCache, IServicesUtilVirtuosoAndReplication servicesUtilVirtuosoAndReplication)
         {
@@ -362,12 +362,12 @@ namespace GnossServicioModuloBaseUsuarios
 
         #region privados
 
-        #region Manipulaci�n de relaciones de tags
+        #region Manipulación de relaciones de tags
 
         /// <summary>
         /// Procesa las filas de blogs
         /// </summary>
-        /// <returns>Verdad si ha habido alg�n error</returns>
+        /// <returns>Verdad si ha habido algún error</returns>
         private bool ProcesarFilasDeColaDeInvitaciones()
         {
             bool error = false;
@@ -389,7 +389,7 @@ namespace GnossServicioModuloBaseUsuarios
         /// <summary>
         /// Procesa las filas de suscripciones
         /// </summary>
-        /// <returns>Verdad si ha habido alg�n error</returns>
+        /// <returns>Verdad si ha habido algún error</returns>
         private bool ProcesarFilasDeColaDeSuscripciones()
         {
             bool error = false;
@@ -411,7 +411,7 @@ namespace GnossServicioModuloBaseUsuarios
         /// <summary>
         /// Procesa las filas de blogs
         /// </summary>
-        /// <returns>Verdad si ha habido alg�n error</returns>
+        /// <returns>Verdad si ha habido algún error</returns>
         private bool ProcesarFilasDeColaDeMensajes()
         {
             bool error = false;
@@ -433,7 +433,7 @@ namespace GnossServicioModuloBaseUsuarios
         /// <summary>
         /// Procesa las filas de blogs
         /// </summary>
-        /// <returns>Verdad si ha habido alg�n error</returns>
+        /// <returns>Verdad si ha habido algún error</returns>
         private bool ProcesarFilasDeColaDeComentarios()
         {
             bool error = false;
@@ -455,7 +455,7 @@ namespace GnossServicioModuloBaseUsuarios
         /// <summary>
         /// Procesa las filas de contactos
         /// </summary>
-        /// <returns>Verdad si ha habido alg�n error</returns>
+        /// <returns>Verdad si ha habido algún error</returns>
         private bool ProcesarFilasDeColaDeContactos()
         {
             bool error = false;
@@ -502,7 +502,7 @@ namespace GnossServicioModuloBaseUsuarios
         /// Procesa una fila de la cola, calcula sus tags y actualiza la Base de Datos del modelo BASE
         /// </summary>
         /// <param name="pFila">Fila de cola a procesar</param>
-        /// <returns>Verdad si ha habido algun error durante la operaci�n</returns>
+        /// <returns>Verdad si ha habido algun error durante la operación</returns>
         private bool ProcesarFilaDeCola(DataRow pFila)
         {
             using (var scope = ScopedFactory.CreateScope())
@@ -573,7 +573,7 @@ namespace GnossServicioModuloBaseUsuarios
 
                             if (pFila.Table.DataSet is BaseMensajesDS)
                             {
-                                //facetadoAD = new FacetadoAD(mFicheroConfiguracionHomeBD, false, mUrlIntragnoss, "ColaReplicaci�nMasterHome", mReplicacion);
+                                //facetadoAD = new FacetadoAD(mFicheroConfiguracionHomeBD, false, mUrlIntragnoss, "ColaReplicaciónMasterHome", mReplicacion);
                                 //facetadoAD.CadenaConexionBase = this.mFicheroConfiguracionBDBase;
 
                                 ficheroConfiguracion = mFicheroConfiguracionHomeBD;
@@ -599,7 +599,7 @@ namespace GnossServicioModuloBaseUsuarios
                                     }
                                     else
                                     {
-                                        //Los a�ado en la lista, asi si estan en un grupo, no les mando el mensajes dos veces
+                                        //Los añado en la lista, asi si estan en un grupo, no les mando el mensajes dos veces
                                         listaParticipantesGrupos.Add(new Guid(idTo));
                                     }
                                 }
@@ -800,7 +800,7 @@ namespace GnossServicioModuloBaseUsuarios
                                     loggingService.GuardarLogError(ex, mlogger);
                                 }
 
-                                //Inserto informaci�n del tipo
+                                //Inserto información del tipo
                                 tripletasMensajesFrom += FacetadoAD.GenerarTripleta("<http://gnoss/" + idString + ">",
                                  "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
                                  "\"Mensaje\"");
@@ -810,7 +810,7 @@ namespace GnossServicioModuloBaseUsuarios
                                  "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
                                  "\"Mensaje\"");
 
-                                //obtenemos informaci�n extra para los destinatarios
+                                //obtenemos información extra para los destinatarios
                                 actualizacionFacetadoCN.ObtieneInformacionExtraMensajesTo(tConfiguracion, idString, idsTo[0]);
                                 foreach (DataRow myrow in tConfiguracion.Tables["TripletasMensajesTo"].Rows)
                                 {
@@ -819,7 +819,7 @@ namespace GnossServicioModuloBaseUsuarios
                                     tripletasMensajesTo += FacetadoAD.GenerarTripleta((string)myrow[0], predicado, objeto);
                                 }
                                 tConfiguracion.Clear();
-                                //obtenemos informaci�n extra para los remitentes
+                                //obtenemos información extra para los remitentes
                                 actualizacionFacetadoCN.ObtieneInformacionExtraMensajesFrom(tConfiguracion, idString, idfrom);
 
                                 foreach (DataRow myrow in tConfiguracion.Tables["tripletasMensajesFrom"].Rows)
@@ -829,7 +829,7 @@ namespace GnossServicioModuloBaseUsuarios
                                 }
                                 tConfiguracion.Clear();
 
-                                //obtenemos informaci�n extra para los remitentes sobre los destinatarios
+                                //obtenemos información extra para los remitentes sobre los destinatarios
                                 actualizacionFacetadoCN.ObtieneInformacionExtraMensajesFromObtenerTo(tConfiguracion, idString, idfrom);
                                 foreach (DataRow myrow in tConfiguracion.Tables["TripletasMensajesFromObtenerTo"].Rows)
                                 {
@@ -862,7 +862,7 @@ namespace GnossServicioModuloBaseUsuarios
                             }
                             else if (pFila.Table.DataSet is BaseSuscripcionesDS)
                             {
-                                //facetadoAD = new FacetadoAD(mFicheroConfiguracionHomeBD, false, mUrlIntragnoss, "ColaReplicaci�nMasterHome", mReplicacion);
+                                //facetadoAD = new FacetadoAD(mFicheroConfiguracionHomeBD, false, mUrlIntragnoss, "ColaReplicaciónMasterHome", mReplicacion);
                                 //facetadoAD.CadenaConexionBase = this.mFicheroConfiguracionBDBase;
 
                                 ficheroConfiguracion = mFicheroConfiguracionHomeBD;
@@ -897,10 +897,10 @@ namespace GnossServicioModuloBaseUsuarios
 
                                 tConfiguracion.Clear();
 
-                                //Inserto informaci�n del tipo
+                                //Inserto información del tipo
                                 tripletasSuscripciones += FacetadoAD.GenerarTripleta(sujeto, "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>", "\"Suscripcion\"");
 
-                                //obtenemos informaci�n extra para los destinatarios
+                                //obtenemos información extra para los destinatarios
                                 List<QueryTriples> listaInformacionExtraSuscriptores = actualizacionFacetadoCN.ObtieneInformacionExtraSuscripciones(id, new Guid(idsusrec));
 
                                 foreach (QueryTriples query in listaInformacionExtraSuscriptores)
@@ -914,7 +914,7 @@ namespace GnossServicioModuloBaseUsuarios
                             }
                             else if (pFila.Table.DataSet is BaseInvitacionesDS)
                             {
-                                //facetadoAD = new FacetadoAD(mFicheroConfiguracionHomeBD, false, mUrlIntragnoss, "ColaReplicaci�nMasterHome", mReplicacion);
+                                //facetadoAD = new FacetadoAD(mFicheroConfiguracionHomeBD, false, mUrlIntragnoss, "ColaReplicaciónMasterHome", mReplicacion);
                                 //facetadoAD.CadenaConexionBase = this.mFicheroConfiguracionBDBase;
 
                                 ficheroConfiguracion = mFicheroConfiguracionHomeBD;
@@ -926,12 +926,12 @@ namespace GnossServicioModuloBaseUsuarios
                                 id = new Guid(idString);
                                 iddesinv = listaTagsFiltros[(short)TiposTags.IDTagInvitacionIdDestino][0].ToUpper();
 
-                                //Inserto informaci�n del tipo
+                                //Inserto información del tipo
                                 tripletasInvitaciones += FacetadoAD.GenerarTripleta("<http://gnoss/" + idString + ">",
                                  "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
                                  "\"Invitacion\"");
 
-                                //obtenemos informaci�n extra para los destinatarios
+                                //obtenemos información extra para los destinatarios
                                 List<QueryTriples> listaInformacionExtraInvitaciones = actualizacionFacetadoCN.ObtieneInformacionExtraInvitaciones(idString);
 
                                 foreach (QueryTriples query in listaInformacionExtraInvitaciones)
@@ -944,7 +944,7 @@ namespace GnossServicioModuloBaseUsuarios
                             }
                             else if (pFila.Table.DataSet is BaseComentariosDS)
                             {
-                                //facetadoAD = new FacetadoAD(mFicheroConfiguracionHomeBD, false, mUrlIntragnoss, "ColaReplicaci�nMasterHome", mReplicacion);
+                                //facetadoAD = new FacetadoAD(mFicheroConfiguracionHomeBD, false, mUrlIntragnoss, "ColaReplicaciónMasterHome", mReplicacion);
                                 //facetadoAD.CadenaConexionBase = this.mFicheroConfiguracionBDBase;
 
                                 ficheroConfiguracion = mFicheroConfiguracionHomeBD;
@@ -966,12 +966,12 @@ namespace GnossServicioModuloBaseUsuarios
                                 //tags etiquetas descompuestos titulo
                                 tripletasComentarios += UtilidadesVirtuoso.AgregarTripletasDescompuestasTitulo(id.ToString(), "<http://gnoss/hasTagDesc>", titulo);
 
-                                //Inserto informaci�n del tipo
+                                //Inserto información del tipo
                                 tripletasComentarios += FacetadoAD.GenerarTripleta("<http://gnoss/" + idString + ">",
                                  "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
                                  "\"Comentario\"");
 
-                                //obtenemos informaci�n extra para los destinatarios
+                                //obtenemos información extra para los destinatarios
                                 List<QueryTriples> listaTripletasComentarios = actualizacionFacetadoCN.ObtieneInformacionExtraComentarios(id);
 
                                 foreach (QueryTriples query in listaTripletasComentarios)
@@ -985,7 +985,7 @@ namespace GnossServicioModuloBaseUsuarios
                             }
                             else if (pFila.Table.DataSet is BaseContactosDS)
                             {
-                                //facetadoAD = new FacetadoAD(mFicheroConfiguracionBD, false, mUrlIntragnoss, "ColaReplicaci�nMasterHome", mReplicacion);
+                                //facetadoAD = new FacetadoAD(mFicheroConfiguracionBD, false, mUrlIntragnoss, "ColaReplicaciónMasterHome", mReplicacion);
                                 //facetadoAD.CadenaConexionBase = this.mFicheroConfiguracionBDBase;
 
                                 ficheroConfiguracion = mFicheroConfiguracionBD;
@@ -1004,7 +1004,7 @@ namespace GnossServicioModuloBaseUsuarios
 
                                 valorSearch += " " + UtilCadenas.EliminarHtmlDeTextoPorEspacios(titulo);
 
-                                //obtenemos informaci�n extra de amigos
+                                //obtenemos información extra de amigos
                                 actualizacionFacetadoCN.ObtieneInformacionExtraContactos(idString, idamigo);
 
                                 foreach (DataRow myrow in tConfiguracion.Tables["TripletasContactos"].Rows)
@@ -1051,7 +1051,7 @@ namespace GnossServicioModuloBaseUsuarios
                                 {
                                     listaIdsEliminar.Add(idString, "");
                                 }
-                                //Inserto informaci�n de la identidad
+                                //Inserto información de la identidad
                                 tripletasMensajesFrom += FacetadoAD.GenerarTripleta("<http://gnoss/" + idString + ">",
                                  "<http://gnoss/IdentidadID>",
                                  "<http://gnoss/" + idfrom.ToUpper() + ">");
@@ -1078,7 +1078,7 @@ namespace GnossServicioModuloBaseUsuarios
                                 }
 
                                 foreach (string idTo in idsTo)
-                                {   //Inserto informaci�n de la identidad
+                                {   //Inserto información de la identidad
                                     String mTripletasMensajesToAux = tripletasMensajesTo + FacetadoAD.GenerarTripleta("<http://gnoss/" + id.ToString().ToUpper() + ">",
                                      "<http://gnoss/IdentidadID>",
                                       "<http://gnoss/" + idTo.ToUpper() + ">");
@@ -1121,10 +1121,10 @@ namespace GnossServicioModuloBaseUsuarios
                                 }
                             }
 
-                            //Una vez se ha insertado en virtuoso los datos de los destinatarios y los que reciben el mensaje, inserto en la cola refrescocach�.
+                            //Una vez se ha insertado en virtuoso los datos de los destinatarios y los que reciben el mensaje, inserto en la cola refrescocaché.
                             if (!string.IsNullOrEmpty(tripletasMensajesTo) || !string.IsNullOrEmpty(tripletasMensajesFrom))
                             {
-                                //Enviamos una fila al servicio windows encargado del refresco de la cach� para que muestre el mensaje que se ha recibido.
+                                //Enviamos una fila al servicio windows encargado del refresco de la caché para que muestre el mensaje que se ha recibido.
                                 BaseComunidadCN baseComunidadCN = new BaseComunidadCN(entityContext, loggingService, entityContextBase, mConfigService, servicesUtilVirtuosoAndReplication, mLoggerFactory.CreateLogger<BaseComunidadCN>(), mLoggerFactory);
 
                                 try
@@ -1174,7 +1174,7 @@ namespace GnossServicioModuloBaseUsuarios
 
                                     // ***************************************************************
                                     //Si es un comentario nuevo, aumentar el contador
-                                    //Si es un comentario editado y el perfil no ha le�do el comentario todav�a, aumentar el contador
+                                    //Si es un comentario editado y el perfil no ha leído el comentario todavía, aumentar el contador
                                     if (ComentarioNoExisteOHaSidoLeidoPerfil_ControlCheckPoint(entityContext, loggingService, virtuosoAD, idString, usuario, servicesUtilVirtuosoAndReplication))
                                     {
                                         liveCN.AumentarContadorNuevosComentarios(new Guid(idperfil));
@@ -1247,7 +1247,7 @@ namespace GnossServicioModuloBaseUsuarios
 
                             #endregion
 
-                            ////Actualizaci�n del �ndice SEARCH.
+                            ////Actualización del índice SEARCH.
                             //if (!string.IsNullOrEmpty(valorSearch))
                             //{
                             //    UtilidadesVirtuoso.ActualizarIndiceSearch_ControlCheckPoint(ficheroConfiguracion, mFicheroConfiguracionBDBase, mUrlIntragnoss, tablaReplica);
@@ -1260,15 +1260,15 @@ namespace GnossServicioModuloBaseUsuarios
                 catch (Exception exFila)
                 {
                     ControladorConexiones.CerrarConexiones();
-                    //Ha habido alg�n error durante la operaci�n, notifico el error
+                    //Ha habido algún error durante la operación, notifico el error
                     error = true;
 
-                    string mensaje = "Excepci�n: " + exFila.ToString() + "\n\n\tTraza: " + exFila.StackTrace + "\n\nFila: " + pFila["OrdenEjecucion"];
+                    string mensaje = "Excepción: " + exFila.ToString() + "\n\n\tTraza: " + exFila.StackTrace + "\n\nFila: " + pFila["OrdenEjecucion"];
                     loggingService.GuardarLog("ERROR:  " + mensaje,mlogger);
 
-                    pFila["Estado"] = ((short)pFila["Estado"]) + 1; //Aumento en 1 el error, cuando llegue a 4 no se volver� a intentar
+                    pFila["Estado"] = ((short)pFila["Estado"]) + 1; //Aumento en 1 el error, cuando llegue a 4 no se volverá a intentar
 
-                    // Se env�a al visor de sucesos una notificaci�n
+                    // Se envía al visor de sucesos una notificación
                     try
                     {
                         string sSource;
@@ -1310,7 +1310,7 @@ namespace GnossServicioModuloBaseUsuarios
                 //Cerramos las conexiones
                 ControladorConexiones.CerrarConexiones();
 
-                //Realizamos una consulta ask a virtuoso para comprobar si est� funcionando
+                //Realizamos una consulta ask a virtuoso para comprobar si está funcionando
                 while (!pVirtuosoAD.ServidorOperativo())
                 {
                     //Dormimos 30 segundos
@@ -1358,7 +1358,7 @@ namespace GnossServicioModuloBaseUsuarios
                 //Cerramos las conexiones
                 ControladorConexiones.CerrarConexiones();
 
-                //Realizamos una consulta ask a virtuoso para comprobar si est� funcionando
+                //Realizamos una consulta ask a virtuoso para comprobar si está funcionando
                 while (!pVirtuosoAD.ServidorOperativo())
                 {
                     //Dormimos 30 segundos
@@ -1392,7 +1392,7 @@ namespace GnossServicioModuloBaseUsuarios
                 //Cerramos las conexiones
                 ControladorConexiones.CerrarConexiones();
 
-                //Realizamos una consulta ask a virtuoso para comprobar si est� funcionando
+                //Realizamos una consulta ask a virtuoso para comprobar si está funcionando
                 while (!pVirtuosoAD.ServidorOperativo())
                 {
                     //Dormimos 30 segundos
@@ -1459,7 +1459,7 @@ namespace GnossServicioModuloBaseUsuarios
             }
             else if (pDataSet is BaseInvitacionesDS)
             {
-                //Invitaci�nID
+                //InvitaciónID
                 listaTagsFiltros.Add((short)TiposTags.IDTagInvitacion, BuscarTagFiltroEnCadena(ref pTags, Constantes.ID_INVITACION));
 
                 //Identidad del destino de la invitacion
@@ -1530,7 +1530,7 @@ namespace GnossServicioModuloBaseUsuarios
 
         #endregion
 
-        #region Actualizaci�n de la BD
+        #region Actualización de la BD
 
         
 
@@ -1540,7 +1540,7 @@ namespace GnossServicioModuloBaseUsuarios
 
         #endregion
 
-        #region M�todos sobreescritos
+        #region Métodos sobreescritos
 
         protected override ControladorServicioGnoss ClonarControlador()
         {
