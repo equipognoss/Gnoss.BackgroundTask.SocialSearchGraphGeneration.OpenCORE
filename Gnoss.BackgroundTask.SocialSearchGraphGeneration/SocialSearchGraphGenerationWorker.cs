@@ -12,41 +12,40 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Gnoss.BackgroundTask.SocialSearchGraphGeneration
+namespace Gnoss.BackgroundTask.SocialSearchGraphGeneration;
+
+public class SocialSearchGraphGenerationWorker : Worker
 {
-    public class SocialSearchGraphGenerationWorker : Worker
+    private readonly ConfigService _configService;
+    private ILogger mlogger;
+    private ILoggerFactory mLoggerFactory;
+
+    public SocialSearchGraphGenerationWorker(ConfigService configService, IServiceScopeFactory scopeFactory, ILogger<SocialSearchGraphGenerationWorker> logger, ILoggerFactory loggerFactory) : base(logger, scopeFactory)
     {
-        private readonly ConfigService _configService;
-        private ILogger mlogger;
-        private ILoggerFactory mLoggerFactory;
+        _configService = configService;
+        mlogger = logger;
+        mLoggerFactory = loggerFactory;
+    }
 
-        public SocialSearchGraphGenerationWorker(ConfigService configService, IServiceScopeFactory scopeFactory, ILogger<SocialSearchGraphGenerationWorker> logger, ILoggerFactory loggerFactory) : base(logger, scopeFactory)
+    protected override List<ControladorServicioGnoss> ObtenerControladores()
+    {
+        ControladorServicioGnoss.INTERVALO_SEGUNDOS = _configService.ObtenerIntervalo();
+        bool replicacion = false;
+
+        if (_configService.ObtenerReplicacionActivada())
         {
-            _configService = configService;
-            mlogger = logger;
-            mLoggerFactory = loggerFactory;
+            replicacion = true;
         }
 
-        protected override List<ControladorServicioGnoss> ObtenerControladores()
+        string urlServicioEtiquetas = "";
+        if (!string.IsNullOrEmpty(_configService.ObtenerUrlServicioEtiquetas()))
         {
-            ControladorServicioGnoss.INTERVALO_SEGUNDOS = _configService.ObtenerIntervalo();
-            bool replicacion = false;
-
-            if (_configService.ObtenerReplicacionActivada())
-            {
-                replicacion = true;
-            }
-
-            string urlServicioEtiquetas = "";
-            if (!string.IsNullOrEmpty(_configService.ObtenerUrlServicioEtiquetas()))
-            {
-                urlServicioEtiquetas = _configService.ObtenerUrlServicioEtiquetas();
-            }
-
-            List<ControladorServicioGnoss> controladores = new List<ControladorServicioGnoss>();
-            controladores.Add(new SocialSearchController(ScopedFactory, _configService, replicacion, urlServicioEtiquetas, mLoggerFactory.CreateLogger<SocialSearchController>(), mLoggerFactory));
-
-            return controladores;
+            urlServicioEtiquetas = _configService.ObtenerUrlServicioEtiquetas();
         }
+
+        List<ControladorServicioGnoss> controladores = new List<ControladorServicioGnoss>();
+        controladores.Add(new SocialSearchController(ScopedFactory, _configService, replicacion, urlServicioEtiquetas, mLoggerFactory.CreateLogger<SocialSearchController>(), mLoggerFactory));
+
+        return controladores;
     }
 }
